@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gift Code</title>
+  <style>
+    :root{ --bg:#0b1220; --card:#0f1724; --accent:#ffd166; --text:#e6eef8; }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071022 0%, #0b1a2b 100%);display:flex;align-items:center;justify-content:center;color:var(--text);}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;width:320px;box-shadow:0 10px 30px rgba(0,0,0,0.6);text-align:center}
+    h1{font-size:18px;margin:0 0 10px}
+    p.sub{font-size:13px;color:rgba(230,238,248,0.8);margin:0 0 18px}
+    .code{background:rgba(255,255,255,0.03);padding:14px;border-radius:10px;margin-bottom:18px;letter-spacing:2px;font-weight:700}
+    .btn{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,#ffd166,#ff9a66);color:#07202b;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(255,149,49,0.18);border:none}
+    .small{font-size:12px;color:rgba(230,238,248,0.7);margin-top:12px}
+    /* overlay & loader */
+    .overlay{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .loaderBox{background:var(--card);padding:18px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:220px}
+    .loader {width:56px;height:56px;border-radius:50%;border:6px solid rgba(255,255,255,0.06);border-top-color:var(--accent);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">🎁 Free Gift Code</h1>
+    <p class="sub">Tap below to collect your redeem code — limited time offer!</p>
+
+    <div class="code" id="fakeCode">XXXX-XXXX-XXXX</div>
+
+    <button id="collectBtn" class="btn" aria-label="Collect Redeem Code">Collect Redeem Code</button>
+
+    <div class="small">Only one redeem per device. Terms apply.</div>
+  </div>
+
+  <!-- overlay for "loading" -->
+  <div id="overlay" class="overlay" role="dialog" aria-hidden="true">
+    <div class="loaderBox" role="status" aria-live="polite">
+      <div class="loader" aria-hidden="true"></div>
+      <div id="loaderText" style="font-size:14px;color:var(--text)">Collecting your redeem code…</div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('collectBtn');
+    const overlay = document.getElementById('overlay');
+    const codeBox = document.getElementById('fakeCode');
+
+    // Optional: change displayed "code" to a fake one when page loads
+    const fakeCodes = ['GIFT-2025-XL', 'LUCKY-999-XX', 'FREE-50OFF-AB'];
+    codeBox.textContent = fakeCodes[Math.floor(Math.random()*fakeCodes.length)];
+
+    btn.addEventListener('click', async (e) => {
+      // show overlay
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden','false');
+
+      // simulate network/load delay
+      await new Promise(r => setTimeout(r, 1400));
+
+      // hide overlay
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+
+      // now show the prank popup
+      // You specifically asked for this phrase — it will appear exactly as text below.
+      // Using a browser alert to simulate a native popup.
+      alert("kyu bnn gaye na chutiya");
+    });
+
+    // Optional: make the whole card clickable like a link
+    document.querySelector('.card').addEventListener('click', (ev) => {
+      // if click is on the button, let button handler run
+      if (ev.target === btn) return;
+      // otherwise forward to button
+      btn.click();
+    });
+  </script>
+</body>
+</html>
